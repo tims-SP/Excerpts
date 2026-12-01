@@ -144,7 +144,8 @@ export class ExcerptsSettingTab extends PluginSettingTab {
                 }).open();
             });
           });
-      }    }
+      }
+    }
     root.createEl("h3", { text: "文件范围" });
     new Setting(root).setName("包含子文件夹")
       .setDesc("包含首页所在目录下子文件夹中的 Markdown 文件。")
