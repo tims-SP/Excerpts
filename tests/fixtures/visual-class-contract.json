@@ -249,6 +249,6 @@
     "ex-virtual-window",
     "ex-warning"
   ],
-  "stylesheet_git_blob_sha": "c62d01541e4631d4ae6cd75fed1fa552f764b42f",
-  "stylesheet_review": "2026-12-01: mobile settings creation remains inline; the input flexes, the action button does not stretch, and the input retains a 44px touch target. Screenshot QA exposed and corrected both the stacked-control displacement and the 32px input target."
+  "stylesheet_git_blob_sha": "eaae2fefd45c36f7036480ab1f9d9aa284d4c502",
+  "stylesheet_review": "2026-12-02: Reviewed updated settings screenshots at 320, 390, 430, 768, and 1280px. The folder field stays flexible, the create button keeps its intrinsic width and 44px coarse-pointer target, labels remain readable, and desktop/tablet settings remain aligned. Native phone width:100% defaults are overridden only for this input/action pair."
 }
