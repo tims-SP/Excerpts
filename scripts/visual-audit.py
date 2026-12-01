@@ -222,6 +222,8 @@ with sync_playwright() as playwright:
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.set_content(html, wait_until="domcontentloaded")
+            if width <= 480:
+                page.evaluate("document.body.classList.add('is-mobile', 'is-phone')")
             page.wait_for_function("window.__ready === true || !!window.__error", timeout=15000)
             assert not page.evaluate("window.__error"), (key, page.evaluate("window.__error"))
             if theme == "dark":
@@ -759,9 +761,22 @@ with sync_playwright() as playwright:
             assert create_button.count() == 1, (key,"create control")
             field_box = path_field.bounding_box()
             button_box = create_button.bounding_box()
+            if width <= 480:
+                info_box = page.locator(".ex-settings-root .setting-item").first.locator(
+                    ".setting-item-info").bounding_box()
+                assert path_geometry["width"] >= 120, (
+                    key, "mobile path input is too narrow", path_geometry)
+                assert 80 <= button_box["width"] <= 120 and button_box["height"] >= 44, (
+                    key, "mobile create button geometry", button_box)
+                assert info_box and info_box["width"] >= width - 64, (
+                    key, "mobile setting description was squeezed", info_box)
+                assert create_button.inner_text() == "创建并打开", (
+                    key, "mobile create action label changed")
             assert abs((field_box["y"] + field_box["height"]/2) -
                        (button_box["y"] + button_box["height"]/2)) <= 4, (
                        key,"settings path and create button must remain inline",field_box,button_box)
+            assert 4 <= button_box["x"] - (field_box["x"] + field_box["width"]) <= 12, (
+                key, "settings path and create button gap", field_box, button_box)
             assert button_box["x"] + button_box["width"] <= width + 1, (
                    key,"create button overflow",button_box)
             screenshot(page, theme, width, "settings", "settings")
