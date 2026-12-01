@@ -939,10 +939,6 @@
   display: flex; flex-wrap: nowrap; align-items: center;
   min-width: 0; max-width: 100%; gap: 8px;
 }
-/* Saved-page rows expose independent actions without squeezing the controls. */
-.ex-settings-root .setting-item-control:has(button:nth-of-type(2)) {
-  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px;
-}
 .ex-settings-root .setting-item-control input[type="text"] {
   flex: 1 1 160px; min-width: 0; max-width: min(240px, 100%);
 }
