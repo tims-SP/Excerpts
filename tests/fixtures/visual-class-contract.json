@@ -248,6 +248,6 @@
     "ex-virtual-window",
     "ex-warning"
   ],
-  "stylesheet_git_blob_sha": "a59256634def9fdf541c7a9b186da88498ad6005",
-  "stylesheet_review": "2026-12-01: keep the mobile settings folder input and create action inline, with a flexible input and non-stretching button; preserve existing 44px touch targets. Screenshot QA previously exposed the stacked layout as a 176px control row with the button displaced below the field; the revised inline layout is under Screenshot QA verification."
+  "stylesheet_git_blob_sha": "c62d01541e4631d4ae6cd75fed1fa552f764b42f",
+  "stylesheet_review": "2026-12-01: mobile settings creation remains inline; the input flexes, the action button does not stretch, and the input retains a 44px touch target. Screenshot QA exposed and corrected both the stacked-control displacement and the 32px input target."
 }
