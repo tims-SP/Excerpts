@@ -258,4 +258,5 @@ test('mobile settings creation controls keep the folder input and action inline'
   assert.match(control,/flex-wrap:\s*nowrap/);
   assert.match(css,/\.ex-settings-root \.setting-item-control input\[type="text"\]\s*\{[^}]*min-width:\s*0/);
   assert.match(css,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) button\s*\{[^}]*flex:\s*0 0 auto/);
+  assert.match(coarse,/\.ex-settings-root \.setting-item-control input\[type="text"\]\s*\{[^}]*min-height:\s*44px/);
 });
