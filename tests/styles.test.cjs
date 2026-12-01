@@ -256,7 +256,9 @@ test('mobile settings creation controls keep the folder input and action inline'
   const control=css.match(/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\)\s*\{([^}]*)\}/)?.[1]||'';
   assert.match(control,/display:\s*flex/);
   assert.match(control,/flex-wrap:\s*nowrap/);
-  assert.match(css,/\.ex-settings-root \.setting-item-control input\[type="text"\]\s*\{[^}]*min-width:\s*0/);
-  assert.match(css,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) button\s*\{[^}]*flex:\s*0 0 auto/);
+  assert.match(css,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) input\[type="text"\]\s*\{[^}]*min-width:\s*0/);
+  assert.match(css,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) input\[type="text"\]\s*\{[^}]*width:\s*auto/);
+  assert.match(css,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) button\s*\{[^}]*flex:\s*0 0 auto; width:\s*auto/);
   assert.match(coarse,/\.ex-settings-root \.setting-item-control input\[type="text"\]\s*\{[^}]*min-height:\s*44px/);
+  assert.match(coarse,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) button\s*\{[^}]*min-height:\s*44px/);
 });
