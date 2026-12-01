@@ -7,7 +7,6 @@ import { ExcerptsRenderChild } from "./view";
 import { EXCERPTS_HOME_VIEW, ExcerptsHomeFileView } from "./home-view";
 import { EXCERPTS_FOLDER_VIEW, ExcerptsFolderView } from "./folder-view";
 import { PageFilter, pageNameError, serializePageFilter } from "./page-config";
-import { validateRelativePath } from "./model";
 
 /** File-based saved pages coexist with file-free folder entry points. */
 export default class ExcerptsPlugin extends Plugin {
