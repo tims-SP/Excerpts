@@ -673,6 +673,21 @@
   .excerpts-root .ex-tag-search { min-height: 44px; height: 44px; }
   .excerpts-root .ex-tag-search :is(input.ex-tags-input,input.ex-tag-custom) { font-size: 16px; }
   .excerpts-root .ex-tag-search-clear { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .ex-save-page-modal input.ex-save-page-input { min-height: 44px; font-size: 16px; }
+  .ex-save-page-modal .ex-save-page-footer button { min-height: 44px; }
+  .ex-settings-root .setting-item-control input[type="text"] {
+    min-height: 44px; font-size: 16px;
+  }
+  /* Stack the folder field and action on touch screens. */
+  .ex-settings-root .setting-item-control:has(input[type="text"]) {
+    flex-direction: column; align-items: stretch; gap: 8px;
+  }
+  .ex-settings-root .setting-item-control input[type="text"] {
+    flex: 0 1 auto; width: 100%; max-width: 100%;
+  }
+  .ex-settings-root .setting-item-control:has(input[type="text"]) button {
+    flex: 0 0 auto; width: 100%; min-width: 0;
+  }
   .excerpts-root input.ex-search,
   .excerpts-root input.ex-search:is(:hover,:focus) {
     min-height: 44px; height: 44px; font-size: 16px; padding-right: 56px;
@@ -940,28 +955,6 @@
 .ex-page-error { padding: 24px; color: var(--text-error); font-size: var(--font-ui-small, 13px); }
 
 @media (pointer: coarse) {
-  .ex-save-page-modal input.ex-save-page-input { min-height: 44px; font-size: 16px; }
-  .ex-save-page-modal .ex-save-page-footer button { min-height: 44px; }
-  .ex-settings-root .setting-item-control input[type="text"] {
-    min-height: 44px; font-size: 16px;
-  }
-  /* Stack the folder field and action on touch screens. Obsidian's mobile
-     button width: 100% must not compete with the text input in one flex row. */
-  .ex-settings-root .setting-item-control:has(input[type="text"]) {
-    flex-direction: column; align-items: stretch; gap: 8px;
-  }
-  .ex-settings-root .setting-item-control:has(button:nth-of-type(2)) {
-    flex-direction: column; align-items: stretch;
-  }
-  .ex-settings-root .setting-item-control:has(button:nth-of-type(2)) button {
-    width: 100%; min-width: 0;
-  }
-  .ex-settings-root .setting-item-control input[type="text"] {
-    flex: 0 1 auto; width: 100%; max-width: 100%;
-  }
-  .ex-settings-root .setting-item-control:has(input[type="text"]) button {
-    flex: 0 0 auto; width: 100%; min-width: 0;
-  }
 }
 @media (max-width: 500px) {
   .ex-save-page-modal .modal-content { padding: 16px; }
