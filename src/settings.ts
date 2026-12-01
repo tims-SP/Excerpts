@@ -95,19 +95,21 @@ export class ExcerptsSettingTab extends PluginSettingTab {
         new Setting(root).setName(file.basename)
           .setDesc(file.path)
           .addButton(b => {
-          this.homeButtons.push(b);
-          b.setButtonText("打开").onClick(() => {
-            if (!this.canOpen()) return;
-            void this.plugin.openHome(file.path).catch(error => new Notice(message(error)));
+            this.homeButtons.push(b);
+            b.setButtonText("打开").onClick(() => {
+              if (!this.canOpen()) return;
+              void this.plugin.openHome(file.path).catch(error => new Notice(message(error)));
+            });
           });
-        })
+        new Setting(root).setName("编辑筛选").setDesc(file.basename)
           .addButton(b => {
             this.homeButtons.push(b);
-            b.setButtonText("编辑筛选").onClick(() => {
+            b.setButtonText("编辑").onClick(() => {
               if (!this.canOpen()) return;
               void this.editPage(file).catch(error => new Notice(message(error)));
             });
-          })
+          });
+        new Setting(root).setName("重命名摘录页").setDesc(file.basename)
           .addButton(b => {
             this.homeButtons.push(b);
             b.setButtonText("重命名").onClick(() => {
@@ -121,7 +123,8 @@ export class ExcerptsSettingTab extends PluginSettingTab {
                   this.display();
                 }).open();
             });
-          })
+          });
+        new Setting(root).setName("移动摘录页").setDesc(file.basename)
           .addButton(b => {
             this.homeButtons.push(b);
             b.setButtonText("移动").onClick(() => {
@@ -141,8 +144,7 @@ export class ExcerptsSettingTab extends PluginSettingTab {
                 }).open();
             });
           });
-      }
-    }
+      }    }
     root.createEl("h3", { text: "文件范围" });
     new Setting(root).setName("包含子文件夹")
       .setDesc("包含首页所在目录下子文件夹中的 Markdown 文件。")
