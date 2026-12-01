@@ -7,6 +7,7 @@ import { ExcerptsRenderChild } from "./view";
 import { EXCERPTS_HOME_VIEW, ExcerptsHomeFileView } from "./home-view";
 import { EXCERPTS_FOLDER_VIEW, ExcerptsFolderView } from "./folder-view";
 import { PageFilter, pageNameError, serializePageFilter } from "./page-config";
+import { validateRelativePath } from "./model";
 
 /** File-based saved pages coexist with file-free folder entry points. */
 export default class ExcerptsPlugin extends Plugin {
@@ -358,6 +359,38 @@ export default class ExcerptsPlugin extends Plugin {
       return content;
     });
     return content;
+  }
+  /** Rename changes only the .excerpts filename; its filter payload is untouched. */
+  async renameSavedPage(path: string, name: string): Promise<void> {
+    const file = this.app.vault.getAbstractFileByPath(path);
+    if (!(file instanceof TFile) || file.extension !== "excerpts")
+      throw new Error("摘录页不存在，请刷新设置页面");
+    const normalized = name.trim().normalize("NFC");
+    const issue = pageNameError(normalized);
+    if (issue) throw new Error(issue);
+    const folder = file.parent?.path ?? "";
+    const nextPath = (folder && folder !== "/" ? folder + "/" : "") + normalized + ".excerpts";
+    const key = nextPath.normalize("NFC").toLocaleLowerCase("en-US");
+    const collision = this.app.vault.getAllLoadedFiles().some(item =>
+      item !== file && item.path.normalize("NFC").toLocaleLowerCase("en-US") === key);
+    if (collision) throw new Error("已存在同名文件，请更换名称");
+    if (nextPath === file.path) return;
+    await this.app.fileManager.renameFile(file, nextPath);
+  }
+  /** Move changes only the file path; the serialized filter remains byte-for-byte intact. */
+  async moveSavedPage(path: string, folderInput: string): Promise<void> {
+    const file = this.app.vault.getAbstractFileByPath(path);
+    if (!(file instanceof TFile) || file.extension !== "excerpts")
+      throw new Error("摘录页不存在，请刷新设置页面");
+    const folder = folderInput.trim() ? validateRelativePath(folderInput) : "";
+    const nextPath = (folder ? folder + "/" : "") + file.name;
+    if (nextPath === file.path) return;
+    const key = nextPath.normalize("NFC").toLocaleLowerCase("en-US");
+    const collision = this.app.vault.getAllLoadedFiles().some(item =>
+      item !== file && item.path.normalize("NFC").toLocaleLowerCase("en-US") === key);
+    if (collision) throw new Error("目标文件夹中已存在同名文件");
+    if (folder) await this.repo.ensureFolder(folder);
+    await this.app.fileManager.renameFile(file, nextPath);
   }
   /** Normal navigation never bypasses the global creation lock. */
   async openHome(path?: string): Promise<void> {
