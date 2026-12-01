@@ -248,3 +248,13 @@ test('calendar title and day detail stay in normal page flow',()=>{
   const detail = css.match(/\.excerpts-root \.ex-calendar-selected\s*\{([^}]*)\}/)?.[1]||'';
   assert.doesNotMatch(detail,/position:\s*(?:sticky|fixed)/);
 });
+
+
+test('mobile settings creation controls stack without squeezing the folder input',()=>{
+  const coarse=css.split('@media (pointer: coarse)')[1]||'';
+  assert.match(coarse,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\)\s*\{[^}]*flex-direction:\s*column; align-items:\s*stretch/);
+  assert.match(coarse,/\.ex-settings-root \.setting-item-control input\[type="text"\]\s*\{[^}]*width:\s*100%; max-width:\s*100%/);
+  assert.match(coarse,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) button\s*\{[^}]*width:\s*100%/);
+  const desktop=css.match(/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\)\s*\{([^}]*)\}/)?.[1]||'';
+  assert.match(desktop,/flex-wrap:\s*nowrap/);
+});
