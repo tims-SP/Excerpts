@@ -248,6 +248,6 @@
     "ex-virtual-window",
     "ex-warning"
   ],
-  "stylesheet_git_blob_sha": "e71f47944e5164b2505f1d0ee934b62d750bf7b6",
-  "stylesheet_review": "2026-11-01: reduce selection UI to transparent borderless in-flow native buttons, preserve 12px visual breathing room and 44px hit targets, no sticky overlay/grey card/shadow. Explicit tradeoff: deep scrolled actions require scrolling up. Chromium screen/geometry and deep-scroll flow checks, Android still requires actual device QA."
+  "stylesheet_git_blob_sha": "a59256634def9fdf541c7a9b186da88498ad6005",
+  "stylesheet_review": "2026-12-01: keep the mobile settings folder input and create action inline, with a flexible input and non-stretching button; preserve existing 44px touch targets. Screenshot QA previously exposed the stacked layout as a 176px control row with the button displaced below the field; the revised inline layout is under Screenshot QA verification."
 }
