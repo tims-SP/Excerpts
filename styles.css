@@ -681,6 +681,9 @@
   .excerpts-root .ex-tag-search-clear { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
   .ex-save-page-modal input.ex-save-page-input { min-height: 44px; font-size: 16px; }
   .ex-save-page-modal .ex-save-page-footer button { min-height: 44px; }
+  .ex-settings-root .setting-item-control input[type="text"] {
+    min-height: 44px; font-size: 16px;
+  }
   .excerpts-root input.ex-search,
   .excerpts-root input.ex-search:is(:hover,:focus) {
     min-height: 44px; height: 44px; font-size: 16px; padding-right: 56px;
