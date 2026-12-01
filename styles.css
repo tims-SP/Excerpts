@@ -941,6 +941,17 @@
   .ex-settings-root .setting-item-control input[type="text"] {
     min-height: 44px; font-size: 16px;
   }
+  /* Stack the folder field and action on touch screens. Obsidian's mobile
+     button width: 100% must not compete with the text input in one flex row. */
+  .ex-settings-root .setting-item-control:has(input[type="text"]) {
+    flex-direction: column; align-items: stretch; gap: 8px;
+  }
+  .ex-settings-root .setting-item-control input[type="text"] {
+    flex: 0 1 auto; width: 100%; max-width: 100%;
+  }
+  .ex-settings-root .setting-item-control:has(input[type="text"]) button {
+    flex: 0 0 auto; width: 100%; min-width: 0;
+  }
 }
 @media (max-width: 500px) {
   .ex-save-page-modal .modal-content { padding: 16px; }
