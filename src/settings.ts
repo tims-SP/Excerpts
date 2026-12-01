@@ -1,6 +1,8 @@
 import { App, Notice, PluginSettingTab, Setting, ToggleComponent, DropdownComponent, ButtonComponent } from "obsidian";
 import type ExcerptsPlugin from "./main";
-import { SCAN_BATCH_SIZES, LIST_BATCH_SIZES } from "./model";
+import { SCAN_BATCH_SIZES, LIST_BATCH_SIZES, validateRelativePath } from "./model";
+import { parsePageFilter, pageNameError } from "./page-config";
+import { EditPageFilterModal, PageTextModal } from "./page-management-modal";
 export class ExcerptsSettingTab extends PluginSettingTab {
   private scopeToggle: ToggleComponent | null = null;
   private batchDropdown: DropdownComponent | null = null;
@@ -21,6 +23,16 @@ export class ExcerptsSettingTab extends PluginSettingTab {
     if (this.plugin.canOpenHome()) return true;
     new Notice("另一项摘录操作尚未完成，请结束后再打开摘录页");
     return false;
+  }
+  private async editPage(file: import("obsidian").TFile): Promise<void> {
+    const raw = await this.app.vault.read(file);
+    const filter = parsePageFilter(raw);
+    if (!filter) throw new Error("该文件是空白首页配置，不能作为已保存筛选页编辑");
+    new EditPageFilterModal(this.app, filter, async updated => {
+      await this.plugin.updateSavedPage(file.path, raw, updated);
+      new Notice("摘录页筛选已更新");
+      this.display();
+    }).open();
   }
   constructor(app: App, private plugin: ExcerptsPlugin) { super(app, plugin); }
   display(): void {
@@ -88,7 +100,47 @@ export class ExcerptsSettingTab extends PluginSettingTab {
             if (!this.canOpen()) return;
             void this.plugin.openHome(file.path).catch(error => new Notice(message(error)));
           });
-        });
+        })
+          .addButton(b => {
+            this.homeButtons.push(b);
+            b.setButtonText("编辑筛选").onClick(() => {
+              if (!this.canOpen()) return;
+              void this.editPage(file).catch(error => new Notice(message(error)));
+            });
+          })
+          .addButton(b => {
+            this.homeButtons.push(b);
+            b.setButtonText("重命名").onClick(() => {
+              if (!this.canOpen()) return;
+              new PageTextModal(this.app, "重命名摘录页", "新名称", "页面名称",
+                file.basename, "只修改文件名，不改变筛选配置",
+                value => pageNameError(value.trim()),
+                async value => {
+                  await this.plugin.renameSavedPage(file.path, value);
+                  new Notice("摘录页已重命名");
+                  this.display();
+                }).open();
+            });
+          })
+          .addButton(b => {
+            this.homeButtons.push(b);
+            b.setButtonText("移动").onClick(() => {
+              if (!this.canOpen()) return;
+              const folder = file.parent?.path ?? "";
+              new PageTextModal(this.app, "移动摘录页", "目标文件夹", "留空表示 Vault 根目录",
+                folder === "/" ? "" : folder, "只改变文件位置，不修改筛选配置",
+                value => {
+                  if (!value.trim()) return null;
+                  try { validateRelativePath(value); return null; }
+                  catch (error) { return message(error); }
+                },
+                async value => {
+                  await this.plugin.moveSavedPage(file.path, value);
+                  new Notice("摘录页已移动");
+                  this.display();
+                }).open();
+            });
+          });
       }
     }
     root.createEl("h3", { text: "文件范围" });
