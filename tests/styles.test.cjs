@@ -250,11 +250,12 @@ test('calendar title and day detail stay in normal page flow',()=>{
 });
 
 
-test('mobile settings creation controls stack without squeezing the folder input',()=>{
+test('mobile settings creation controls keep the folder input and action inline',()=>{
   const coarse=css.split('@media (pointer: coarse)')[1]||'';
-  assert.match(coarse,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\)\s*\{[^}]*flex-direction:\s*column; align-items:\s*stretch/);
-  assert.match(coarse,/\.ex-settings-root \.setting-item-control input\[type="text"\]\s*\{[^}]*width:\s*100%; max-width:\s*100%/);
-  assert.match(coarse,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) button\s*\{[^}]*width:\s*100%/);
-  const desktop=css.match(/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\)\s*\{([^}]*)\}/)?.[1]||'';
-  assert.match(desktop,/flex-wrap:\s*nowrap/);
+  assert.doesNotMatch(coarse,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\)\s*\{[^}]*flex-direction:\s*column/);
+  const control=css.match(/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\)\s*\{([^}]*)\}/)?.[1]||'';
+  assert.match(control,/display:\s*flex/);
+  assert.match(control,/flex-wrap:\s*nowrap/);
+  assert.match(css,/\.ex-settings-root \.setting-item-control input\[type="text"\]\s*\{[^}]*min-width:\s*0/);
+  assert.match(css,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) button\s*\{[^}]*flex:\s*0 0 auto/);
 });
