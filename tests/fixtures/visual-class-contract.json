@@ -248,5 +248,6 @@
     "ex-warning"
   ],
   "stylesheet_git_blob_sha": "e71f47944e5164b2505f1d0ee934b62d750bf7b6",
-  "stylesheet_review": "2026-11-01: reduce selection UI to transparent borderless in-flow native buttons, preserve 12px visual breathing room and 44px hit targets, no sticky overlay/grey card/shadow. Explicit tradeoff: deep scrolled actions require scrolling up. Chromium screen/geometry and deep-scroll flow checks, Android still requires actual device QA."
+  "stylesheet_review": "2026-11-01: reduce selection UI to transparent borderless in-flow native buttons, preserve 12px visual breathing room and 44px hit targets, no sticky overlay/grey card/shadow. Explicit tradeoff: deep scrolled actions require scrolling up. Chromium screen/geometry and deep-scroll flow checks, Android still requires actual device QA.",
+  "stylesheet_git_blob": "a59256634def9fdf541c7a9b186da88498ad6005"
 }
