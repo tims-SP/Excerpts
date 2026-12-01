@@ -53,7 +53,7 @@ test('secondary fields share restrained geometry without changing the composer o
   assert.match(css,/\.excerpts-root input\.ex-search:disabled/);
   assert.match(css,/\.excerpts-root \.ex-tag-search:has\(input:disabled\)/);
   assert.match(css,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) \{[^}]*flex-wrap: nowrap/);
-  assert.match(css,/\.ex-settings-root \.setting-item-control input\[type="text"\] \{[^}]*flex: 1 1 160px/);
+  assert.match(css,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) input\[type="text"\] \{[^}]*flex: 1 1 160px/);
   assert.doesNotMatch(css,/(?:^|\n)\s*(?:input|textarea)(?:::[a-z-]+)?\s*\{/);
 });
 
