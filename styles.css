@@ -684,6 +684,9 @@
   .ex-settings-root .setting-item-control input[type="text"] {
     min-height: 44px; font-size: 16px;
   }
+  .ex-settings-root .setting-item-control:has(input[type="text"]) button {
+    min-height: 44px;
+  }
   .excerpts-root input.ex-search,
   .excerpts-root input.ex-search:is(:hover,:focus) {
     min-height: 44px; height: 44px; font-size: 16px; padding-right: 56px;
@@ -930,11 +933,13 @@
 .ex-save-page-modal :is(button,input):focus-visible {
   outline: 2px solid var(--interactive-accent); outline-offset: 2px;
 }
-.ex-settings-root .setting-item-control input[type="text"] {
+.ex-settings-root .setting-item-control:has(input[type="text"]) input[type="text"] {
   flex: 1 1 160px; min-width: 0; max-width: min(240px, 100%);
+  /* Obsidian phone styles set native Setting controls to width: 100%. */
+  width: auto;
 }
 .ex-settings-root .setting-item-control:has(input[type="text"]) button {
-  flex: 0 0 auto;
+  flex: 0 0 auto; width: auto; white-space: nowrap;
 }
 .ex-settings-root .setting-item-control input[type="text"]::placeholder {
   color: var(--text-normal); opacity: 0.5;
