@@ -653,7 +653,7 @@
   .excerpts-root .ex-composer { margin-bottom: 24px; }
 }
 /* This native Setting field is scoped to the Excerpts settings tab. */
-.ex-settings-root .setting-item-control:has(input[type="text"]) {
+.ex-settings-root .setting-item-control[data-home-file-control] {
   display: flex; flex-wrap: nowrap; align-items: center;
   min-width: 0; max-width: 100%; gap: 8px;
 }
@@ -684,7 +684,7 @@
   .ex-settings-root .setting-item-control input[type="text"] {
     min-height: 44px; font-size: 16px;
   }
-  .ex-settings-root .setting-item-control:has(input[type="text"]) button {
+  .ex-settings-root .setting-item-control[data-home-file-control] button {
     min-height: 44px;
   }
   .excerpts-root input.ex-search,
@@ -933,12 +933,12 @@
 .ex-save-page-modal :is(button,input):focus-visible {
   outline: 2px solid var(--interactive-accent); outline-offset: 2px;
 }
-.ex-settings-root .setting-item-control:has(input[type="text"]) input[type="text"] {
+.ex-settings-root .setting-item-control[data-home-file-control] input[type="text"] {
   flex: 1 1 160px; min-width: 0; max-width: min(240px, 100%);
   /* Obsidian phone styles set native Setting controls to width: 100%. */
   width: auto;
 }
-.ex-settings-root .setting-item-control:has(input[type="text"]) button {
+.ex-settings-root .setting-item-control[data-home-file-control] button {
   flex: 0 0 auto; width: auto; white-space: nowrap;
 }
 .ex-settings-root .setting-item-control input[type="text"]::placeholder {
@@ -1099,24 +1099,3 @@
    native scroll anchoring run as well doubles that compensation in Chromium. */
 .excerpts-native-host { overflow-anchor: none; }
 
-
-/* Keep the home-file creation controls inside the native settings surface on phones. */
-@media (pointer: coarse) {
-  .ex-settings-root .setting-item-control:has(input[type="text"]) {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    max-width: 100%;
-  }
-  .ex-settings-root .setting-item-control:has(input[type="text"]) input[type="text"] {
-    box-sizing: border-box;
-    flex: 0 1 auto;
-    width: 100%;
-    max-width: 100%;
-  }
-  .ex-settings-root .setting-item-control:has(input[type="text"]) button {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 100%;
-  }
-}
