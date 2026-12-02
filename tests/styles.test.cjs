@@ -2,6 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const css=readFileSync(require('node:path').join(__dirname,'../styles.css'),'utf8');
+const settings=readFileSync(require('node:path').join(__dirname,'../src/settings.ts'),'utf8');
 
 test('editorial timeline uses a date rail and a responsive single-column fallback',()=>{
   for(const cls of ['.ex-card-list','.ex-day-group','.ex-day-rail','.ex-day-title','.ex-day-cards','.ex-card','.ex-toolbar','.ex-composer'])
@@ -52,8 +53,8 @@ test('secondary fields share restrained geometry without changing the composer o
   assert.match(css,/\.excerpts-root button\.ex-search-clear \{\s*width: 44px; height: 44px;/);
   assert.match(css,/\.excerpts-root input\.ex-search:disabled/);
   assert.match(css,/\.excerpts-root \.ex-tag-search:has\(input:disabled\)/);
-  assert.match(css,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) \{[^}]*flex-wrap: nowrap/);
-  assert.match(css,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) input\[type="text"\] \{[^}]*flex: 1 1 160px/);
+  assert.match(css,/\.ex-settings-root \.setting-item-control\[data-home-file-control\] \{[^}]*flex-wrap: nowrap/);
+  assert.match(css,/\.ex-settings-root \.setting-item-control\[data-home-file-control\] input\[type="text"\] \{[^}]*flex: 1 1 160px/);
   assert.doesNotMatch(css,/(?:^|\n)\s*(?:input|textarea)(?:::[a-z-]+)?\s*\{/);
 });
 
@@ -250,15 +251,16 @@ test('calendar title and day detail stay in normal page flow',()=>{
 });
 
 
-test('mobile settings creation controls keep the folder input and action inline',()=>{
+test('mobile home creation controls use an explicit marker and retain compact inline geometry',()=>{
   const coarse=css.split('@media (pointer: coarse)')[1]||'';
-  assert.doesNotMatch(coarse,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\)\s*\{[^}]*flex-direction:\s*column/);
-  const control=css.match(/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\)\s*\{([^}]*)\}/)?.[1]||'';
+  const control=css.match(/\.ex-settings-root \.setting-item-control\[data-home-file-control\]\s*\{([^}]*)\}/)?.[1]||'';
   assert.match(control,/display:\s*flex/);
   assert.match(control,/flex-wrap:\s*nowrap/);
-  assert.match(css,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) input\[type="text"\]\s*\{[^}]*min-width:\s*0/);
-  assert.match(css,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) input\[type="text"\]\s*\{[^}]*width:\s*auto/);
-  assert.match(css,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) button\s*\{[^}]*flex:\s*0 0 auto; width:\s*auto/);
+  assert.match(css,/\.ex-settings-root \.setting-item-control\[data-home-file-control\] input\[type="text"\]\s*\{[^}]*flex:\s*1 1 160px/);
+  assert.match(css,/\.ex-settings-root \.setting-item-control\[data-home-file-control\] input\[type="text"\]\s*\{[^}]*width:\s*auto/);
+  assert.match(css,/\.ex-settings-root \.setting-item-control\[data-home-file-control\] button\s*\{[^}]*flex:\s*0 0 auto; width:\s*auto/);
   assert.match(coarse,/\.ex-settings-root \.setting-item-control input\[type="text"\]\s*\{[^}]*min-height:\s*44px/);
-  assert.match(coarse,/\.ex-settings-root \.setting-item-control:has\(input\[type="text"\]\) button\s*\{[^}]*min-height:\s*44px/);
+  assert.match(coarse,/\.ex-settings-root \.setting-item-control\[data-home-file-control\] button\s*\{[^}]*min-height:\s*44px/);
+  assert.match(settings,/\.parentElement\?\.setAttribute\("data-home-file-control", "true"\)/);
+  assert.doesNotMatch(css,/\.setting-item-control\[data-home-file-control\]/);
 });
