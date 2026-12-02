@@ -73,6 +73,8 @@ export class ExcerptsSettingTab extends PluginSettingTab {
           }
         });
       });
+    root.querySelector<HTMLInputElement>(".setting-item-control input[type='text']")
+      ?.parentElement?.setAttribute("data-home-file-control", "true");
     const files = this.plugin.getHomeFiles();
     const homes = files.filter(file => file.basename === "首页" ||
       file.path === this.plugin.settings.defaultHome);
