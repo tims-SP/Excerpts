@@ -262,5 +262,5 @@ test('mobile home creation controls use an explicit marker and retain compact in
   assert.match(coarse,/\.ex-settings-root \.setting-item-control input\[type="text"\]\s*\{[^}]*min-height:\s*44px/);
   assert.match(coarse,/\.ex-settings-root \.setting-item-control\[data-home-file-control\] button\s*\{[^}]*min-height:\s*44px/);
   assert.match(settings,/\.parentElement\?\.setAttribute\("data-home-file-control", "true"\)/);
-  assert.doesNotMatch(css,/\.setting-item-control\[data-home-file-control\]/);
+  assert.doesNotMatch(css,/\.setting-item-control:has\(input\[type="text"\]\)/);
 });
