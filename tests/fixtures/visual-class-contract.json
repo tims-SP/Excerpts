@@ -249,6 +249,6 @@
     "ex-virtual-window",
     "ex-warning"
   ],
-  "stylesheet_git_blob_sha": "eaae2fefd45c36f7036480ab1f9d9aa284d4c502",
-  "stylesheet_review": "2026-12-02: Reviewed updated settings screenshots at 320, 390, 430, 768, and 1280px. The folder field stays flexible, the create button keeps its intrinsic width and 44px coarse-pointer target, labels remain readable, and desktop/tablet settings remain aligned. Native phone width:100% defaults are overridden only for this input/action pair."
+  "stylesheet_git_blob_sha": "d36cb6508bea0067f454df9f78f79bdcf617fdd1",
+  "stylesheet_review": "2026-12-02: Reviewed PR settings screenshots at 320, 390, 430, and 768px in light theme, plus the last passing dark-theme settings captures at 320 and 768px. The folder input fills remaining inline space, the create button stays compact (80–120px) and at least 44px high, both controls remain aligned and inside the viewport. The change is scoped to the home-file setting control; desktop/tablet alignment and theme colors remain unchanged."
 }
